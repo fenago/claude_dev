@@ -1,0 +1,7 @@
+# Production settings. PROTECTED PATH.
+# Module 11: no agent may edit files under config/prod/ without a person.
+retention_job:
+  enabled: true
+  schedule: "0 2 * * *"
+legal_hold:
+  require_two_approvers: true

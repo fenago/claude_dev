@@ -1,0 +1,5 @@
+# Development settings. Safe to edit.
+retention_job:
+  enabled: false
+legal_hold:
+  require_two_approvers: false
