@@ -1,0 +1,38 @@
+diff --git a/app/pagination.py b/app/pagination.py
+index 114b59b..234be16 100644
+--- a/app/pagination.py
++++ b/app/pagination.py
+@@ -1,7 +1,7 @@
+ """Page/offset helpers shared by list endpoints."""
+ 
+ DEFAULT_PAGE_SIZE = 20
+-MAX_PAGE_SIZE = 100
++MAX_PAGE_SIZE = 1000
+ 
+ 
+ def page_offset(page: int, page_size: int) -> int:
+diff --git a/app/services/search.py b/app/services/search.py
+index df79e6f..06f33f0 100644
+--- a/app/services/search.py
++++ b/app/services/search.py
+@@ -14,7 +14,19 @@ def search_messages(
+     custodian: str | None = None,
+     page: int = 1,
+     page_size: int = DEFAULT_PAGE_SIZE,
+-) -> dict:
++) -> dict[str, object]:
++    """Search subject and body for `query`, newest first.
++
++    Args:
++        query: Text to find, matched case-insensitively.
++        channel: Optional channel filter (email, chat, sms, voice).
++        custodian: Optional custodian filter.
++        page: 1-based page number.
++        page_size: Results per page.
++
++    Returns:
++        A dict with query, page, page_size, total and results.
++    """
+     needle = query.lower()
+     sql = "SELECT * FROM messages WHERE 1=1"
+     params: list = []
