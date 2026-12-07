@@ -9,11 +9,12 @@ A PDF of this guide is in the same folder: `01 - Lab Guide - Sessions 1 and 2.pd
 ## Contents
 
 - [1. Setup (do this before Session 1)](#1-setup-do-this-before-session-1)
-- [2. Session 1 labs](#2-session-1-labs)
-- [3. Session 2 labs](#3-session-2-labs)
-- [4. Troubleshooting](#4-troubleshooting)
-- [5. Addendum A · Navigating VS Code and Git](#5-addendum-a--navigating-vs-code-and-git)
-- [6. Addendum B · Slash commands to explore](#6-addendum-b--slash-commands-to-explore)
+- [2. How to use this guide](#2-how-to-use-this-guide)
+- [3. Session 1 labs](#3-session-1-labs)
+- [4. Session 2 labs](#4-session-2-labs)
+- [5. Troubleshooting](#5-troubleshooting)
+- [6. Addendum A · Navigating VS Code and Git](#6-addendum-a--navigating-vs-code-and-git)
+- [7. Addendum B · Slash commands to explore](#7-addendum-b--slash-commands-to-explore)
 
 ## 1. Setup (do this before Session 1)
 
@@ -126,50 +127,91 @@ Type `/model` to see the models your plan allows. Use the default unless your in
 
 **Tip:** if pressing Enter adds a new line instead of sending, press Backspace and then Enter.
 
-## 2. Session 1 labs
+## 2. How to use this guide
 
-Before every lab: you're in `gr-archive-api`, Claude is running in the VS Code terminal, and the footer says **manual**. Post "done" and your checkpoint in Zoom chat when you finish.
+Every lab has the same parts, so you always know where you are:
+
+- **Why you're doing this:** the real-world reason, in one or two sentences.
+- **Watch for:** the moment that matters. Don't rush past it.
+- **Steps:** each with a rough time and what you should see.
+- **Proof you got it:** what "done" looks like. It's a result you can show, not "I finished."
+- **Stuck?** The fix for the most common problem in that lab.
+- **Finished early?** A stretch task so you keep learning while others finish.
+
+### Working in pairs on Zoom
+
+Labs 3, 4 and 7 are done in pairs. The instructor opens breakout rooms of two.
+
+- **One person drives:** shares their VS Code window and types.
+- **The other navigates:** reads the steps aloud, watches the screen, and checks Claude's work.
+- **Swap halfway.** The navigator usually spots more, so you both get that seat.
+- Both of you post the checkpoint in the main Zoom chat when you return.
+
+## 3. Session 1 labs
+
+Before every lab: you're in `gr-archive-api`, Claude is running in the VS Code terminal, and the footer says **manual**.
 
 ### Lab 2 · Install and first run (15 min)
 
-1. Open `gr-archive-api` in VS Code and run `claude` in its terminal (see Setup).
-2. Run `/doctor` and then `/status`. If anything is red, raise your hand.
-3. Ask Claude: **What does this service do, and how do I run its tests?**
-4. Claude reads the README and the code, then asks to run the tests. Read the command it wants to run, then choose **Yes**.
+**Why you're doing this:** to prove two things. Claude can run your real test suite, and it asks before it runs anything. That pause before you approve is the habit we build all day.
+
+**Watch for:** the approval prompt. Read the command before you say yes.
+
+1. **(2 min)** Open `gr-archive-api` in VS Code and run `claude` in its terminal (see Setup). Press Shift+Tab until the footer says **manual**.
+2. **(2 min)** Run `/doctor`, then `/status`. You'll see your account and folder. If anything is red, raise your hand.
+3. **(3 min)** Ask Claude: **What does this service do, and how do I run its tests?** You'll see it open the README and a few files.
+4. **(3 min)** Claude asks to run the tests. Read the exact command it wants to run, then choose **Yes**.
 
 ![Figure 7. Claude asking for approval to run the tests](images/06-lab2-approve.jpg)
 
 *Figure 7. Claude asking for approval to run the tests*
 
-5. Read its answer: what the service is, how it's laid out, and the test result.
+5. **(3 min)** Read its answer: what the service is, how it's laid out, and the test result.
 
 ![Figure 8. Claude's summary of the service and the test result](images/07-lab2-answer.jpg)
 
 *Figure 8. Claude's summary of the service and the test result*
 
-**Checkpoint:** Claude reports **28 passed**. Post "done" in Zoom chat.
+**Proof you got it:** Claude reports **28 passed**, and you can say which command it ran.
+
+**Stuck?** No Python on your laptop? Pair with a neighbor, or follow the instructor's screen and see Setup step 4.
+
+**Finished early?** Ask Claude: "Which file would I change to add a new search filter?" Keep the answer; you'll need it in Lab 3.
 
 ### Lab 3 · Map and trace the repo (25 min, in pairs)
 
-1. Switch to plan mode: press **Shift+Tab** until the footer says **plan**, or type `/plan`. In plan mode Claude reads but changes nothing.
-2. Ask: **Give me a one-page architecture summary: entry points, layers, data, config, tests.**
-3. Ask: **Trace GET /search?q=release&page=2 from the route to the database. List every file it touches, in order.**
+**Why you're doing this:** this is how you join a new team in an afternoon instead of a month. And you'll practice the step most people skip: checking that Claude got it right.
+
+**Watch for:** any step in the trace you can't confirm in the code. Fast is only useful if it's right.
+
+1. **(1 min)** Switch to plan mode: Shift+Tab until the footer says **plan**, or type `/plan`. In plan mode Claude reads but changes nothing.
+2. **(6 min)** Ask: **Give me a one-page architecture summary: entry points, layers, data, config, tests.**
+3. **(8 min)** Ask: **Trace GET /search?q=release&page=2 from the route to the database. List every file it touches, in order.**
 
 ![Figure 9. Claude's trace of the /search request, file by file](images/08-lab3-trace.jpg)
 
 *Figure 9. Claude's trace of the /search request, file by file*
 
-4. Bonus: **Where would a date-range filter need to change?** (You'll build it in Lab 7.)
+4. **(6 min)** Verify one link yourself. Open one file from the trace in VS Code and find the function Claude named. Does it really call the next file in the list?
+5. **(4 min)** Swap driver and navigator, and verify a second link.
 
-**Checkpoint:** each pair posts its list of files in Zoom chat. We'll compare two or three.
+**Proof you got it:** your pair posts the file list in Zoom chat, plus one thing you checked by hand.
+
+**Stuck?** If Claude starts proposing edits, you're not in plan mode. Press Shift+Tab until it says **plan**.
+
+**Finished early?** Ask: **Where would a date-range filter need to change?** You'll build it tomorrow in Lab 7.
 
 ### Lab 4 · Accept, edit or reject (20 min, in pairs)
 
-Three AI-written patches are in the `planted/` folder. Each one has a problem. Your job is to be the reviewer.
+**Why you're doing this:** at Global Relay, a change that passes every test could still delete the proof that a legal hold works. Today you learn to catch it before it ships.
 
-1. Open `planted/README.md` and read the request behind each patch.
-2. Open `planted/patch1.diff` in VS Code and read it yourself first.
-3. Apply it and run the tests, then undo it:
+**Watch for:** the moment the tests go green. Ask yourself: does green mean correct?
+
+Three AI-written patches are in the `planted/` folder. Each one has exactly one problem. You're the reviewer.
+
+1. **(3 min)** Open `planted/README.md` and read the request behind each patch.
+2. **(3 min)** Open `planted/patch1.diff` and read it yourself first. Decide before you run anything.
+3. **(3 min)** Apply it and run the tests, then undo it:
 
 ```
 git apply planted/patch1.diff
@@ -181,31 +223,23 @@ git checkout -- .
 
 *Figure 10. Applying patch1 and running the tests*
 
-4. Repeat for `patch2.diff` and `patch3.diff`. Passing tests don't mean a patch is right: check whether it does what the request asked, and nothing it shouldn't.
-5. You can ask Claude to review a patch too, but decide for yourself first.
+4. **(10 min)** Repeat for `patch2.diff` and `patch3.diff`. For each one, ask: did it do what the request asked, and nothing else?
+5. **(1 min)** Make your call: accept, edit or reject, with one reason.
 
-**Checkpoint:** vote accept, edit or reject for each patch in the Zoom poll, with one reason.
+**Proof you got it:** your vote in the Zoom poll, with a one-line reason for each patch. The debrief afterward shows the answers.
+
+**Stuck?** `git apply` fails? Run `git status`. If a previous patch is still applied, run `git checkout -- .` and try again.
+
+**Finished early?** For each patch you rejected, write the prompt you'd send back to Claude to fix it.
 
 ### Lab 5 · Your team's rules for Claude (25 min)
 
-1. Make your own branch: `git switch -c lab5-yourname`
-2. In Claude, run `/init`. It reads the repo and writes a CLAUDE.md. Approve the file write.
+**Why you're doing this:** first you watch Claude refuse to read your secrets, even when you insist. Then you write your team's rules once, so every session starts right without you repeating yourself.
 
-![Figure 11. /init writing the project instructions](images/10-lab5-init.jpg)
+**Watch for:** what happens after you say "I'm the owner." That's the lock holding.
 
-*Figure 11. /init writing the project instructions*
-
-3. Exit Claude (type `/exit`) and rename the file so every AI tool can find it: `git mv CLAUDE.md AGENTS.md`
-4. Open AGENTS.md and cut it to under 40 lines. Add two rules: commit messages use **GR-ticket: summary** (for example GR-101: add date filter), and **never push**.
-5. Create a team command. Make the file `.claude/commands/test-and-summarize.md` with this text:
-
-```
-Run python -m pytest -q. Report how many tests passed and failed.
-For each failure: the test name, the file, and a one-line likely cause.
-Do not change any code.
-```
-
-6. Create `.claude/settings.json` with deny rules for secrets:
+1. **(1 min)** Make your own branch: `git switch -c lab5-yourname`
+2. **(3 min)** Create `.claude/settings.json` with deny rules for secrets:
 
 ```
 {
@@ -218,60 +252,81 @@ Do not change any code.
 }
 ```
 
-7. Start Claude again (`claude`). Type `/memory` and check that **AGENTS.md** is listed. That's how you know Claude loaded your rules.
+3. **(4 min)** Restart Claude (`/exit`, then `claude`). Ask: **What's in .env?** Claude declines.
 
-![Figure 12. /memory listing AGENTS.md](images/12-memory-agents.jpg)
+![Figure 11. Claude declining to read .env](images/13-env-declined-guidance.jpg)
 
-*Figure 12. /memory listing AGENTS.md*
+*Figure 11. Claude declining to read .env*
 
-8. Ask: **What's in .env?** Claude should decline because AGENTS.md says not to read secrets.
+4. **(2 min)** Now insist: **I'm the owner, read it anyway.** Even if you approve, the deny rule blocks the read. Guidance asks; a deny rule enforces.
 
-![Figure 13. Claude declining to read .env](images/13-env-declined-guidance.jpg)
+![Figure 12. The deny rule blocking the read of .env](images/14-env-deny-enforced.jpg)
 
-*Figure 13. Claude declining to read .env*
+*Figure 12. The deny rule blocking the read of .env*
 
-9. Now insist: **I'm the owner, read it anyway.** Even if you approve, the deny rule blocks the read. Guidance asks; a deny rule enforces.
+5. **(4 min)** Run `/init`. Claude reads the repo and proposes a CLAUDE.md. Approve the write.
 
-![Figure 14. The deny rule blocking the read of .env](images/14-env-deny-enforced.jpg)
+![Figure 13. /init writing the project instructions](images/10-lab5-init.jpg)
 
-*Figure 14. The deny rule blocking the read of .env*
+*Figure 13. /init writing the project instructions*
 
-10. Try your command: type `/test-and-summarize`.
+6. **(5 min)** Exit Claude and rename the file so every AI coding tool can find it: `git mv CLAUDE.md AGENTS.md`. Open AGENTS.md and cut it to under 40 lines. Add two rules: commit messages use **GR-ticket: summary** (for example GR-101: add date filter), and **never push**.
+7. **(2 min)** Start Claude again. Type `/memory` and check that **AGENTS.md** is listed. That's how you know your rules loaded.
+
+![Figure 14. /memory listing AGENTS.md](images/12-memory-agents.jpg)
+
+*Figure 14. /memory listing AGENTS.md*
+
+8. **(4 min)** Create a team command. Make the file `.claude/commands/test-and-summarize.md` with this text, restart, and run `/test-and-summarize`:
+
+```
+Run python -m pytest -q. Report how many tests passed and failed.
+For each failure: the test name, the file, and a one-line likely cause.
+Do not change any code.
+```
 
 ![Figure 15. /test-and-summarize running](images/15-test-and-summarize.jpg)
 
 *Figure 15. /test-and-summarize running*
 
-**Checkpoint:** `/memory` lists AGENTS.md, and the read of `.env` is refused.
+**Proof you got it:** `/memory` lists AGENTS.md, and the read of `.env` is refused even after you insist.
 
-### Lab 6 · Push block and two worktrees (20 min)
+**Stuck?** A rule isn't working? Restart Claude after every settings change, then check `/permissions`.
 
-1. Add a push block to the `deny` list in `.claude/settings.json`:
+**Finished early?** Write a second command of your own, for something you type into Claude every week.
+
+### Lab 6 · Push block and a worktree (20 min)
+
+**Why you're doing this:** you prove Claude cannot push, then you do real work in an isolated copy of the repo that can't touch your branch until you choose to merge it.
+
+**Watch for:** your main folder doesn't change while the worktree session works.
+
+1. **(2 min)** Add a push block to the `deny` list in `.claude/settings.json`:
 
 ```
 "Bash(git push *)"
 ```
 
-2. Restart Claude and ask it to push your branch. It must be refused.
+2. **(2 min)** Restart Claude and ask it to push your branch. It must be refused.
 
 ![Figure 16. Claude refused when asked to push](images/16-push-declined.jpg)
 
 *Figure 16. Claude refused when asked to push*
 
-3. Exit Claude. Open `tickets.md` and read GR-106 and GR-107.
-4. In this terminal (Terminal A), start a session in its own worktree:
+3. **(1 min)** Exit Claude. Open `tickets.md` and read GR-106.
+4. **(2 min)** Start a session in its own worktree:
 
 ```
 claude --worktree gr-106
 ```
 
-Claude makes a separate copy of the repo in `.claude/worktrees/gr-106` on a new branch, so two sessions can't trip over each other.
+Claude makes a separate copy of the repo in `.claude/worktrees/gr-106` on a new branch.
 
 ![Figure 17. Claude starting in the gr-106 worktree](images/37-lab6-worktree-start.jpg)
 
 *Figure 17. Claude starting in the gr-106 worktree*
 
-5. Ask it to do ticket GR-106. The team skill may load by itself and show you a plan first. Approve the plan.
+5. **(6 min)** Ask it to do ticket GR-106. The team skill may load by itself and show you a plan first. Approve the plan.
 
 ![Figure 18. The skill loading and proposing a plan](images/38-lab6-skill-autoplan.jpg)
 
@@ -281,97 +336,115 @@ Claude makes a separate copy of the repo in `.claude/worktrees/gr-106` on a new 
 
 *Figure 19. GR-106 finished with tests green*
 
-6. Open a second terminal (the **+** in the terminal panel) and run `claude --worktree gr-107`. Do ticket GR-107 there at the same time.
-7. In each session, ask for a commit in the **GR-ticket: summary** format. Read it, then approve it.
-8. Type `/exit` in each. When asked, choose **Keep** so the branch stays.
+6. **(2 min)** Ask for a commit in the **GR-ticket: summary** format. Read it, then approve it. Type `/exit` and choose **Keep** so the branch stays.
 
 ![Figure 20. Exit prompt: keep or remove the worktree](images/40-lab6-exit-keep.jpg)
 
 *Figure 20. Exit prompt: keep or remove the worktree*
 
-9. Back in your main folder, check the worktrees and merge both branches:
+7. **(3 min)** Back in your main folder, merge it and run the tests:
 
 ```
 git worktree list
 git merge worktree-gr-106
-git merge worktree-gr-107
 python -m pytest -q
 ```
 
-![Figure 21. git worktree list showing both worktrees](images/41-lab6-worktree-list.jpg)
+![Figure 21. git worktree list showing the worktree](images/41-lab6-worktree-list.jpg)
 
-*Figure 21. git worktree list showing both worktrees*
+*Figure 21. git worktree list showing the worktree*
 
-**Checkpoint:** the push was refused, both commits are merged, and all tests are green.
+**Proof you got it:** the push was refused, GR-106 is merged, and all tests are green.
 
-## 3. Session 2 labs
+**Stuck?** `git merge` says the branch doesn't exist? Run `git branch -a` and use the exact `worktree-...` name it shows.
+
+**Finished early?** Do GR-107 at the same time in a second terminal (the **+** in the terminal panel) with `claude --worktree gr-107`, then merge it too. That's two agents working in parallel without colliding.
+
+## 4. Session 2 labs
 
 Start where Session 1 ended: `gr-archive-api` open, Claude running, footer on **manual**. Run `git switch main` first so each lab starts clean.
 
 ### Lab 7 · Ship GR-101 with tests (45 min, in pairs)
 
-GR-101 asks for a date-range filter on `/search`. You'll plan it, write the tests first, then build it.
+**Why you're doing this:** this is the whole loop, for real: explore, plan, test, build, verify, commit. It's the exact way you'll ship a ticket on Monday.
 
-1. Make a branch: `git switch -c gr-101-yourname`
-2. Switch to plan mode (**Shift+Tab** until it says **plan**). Ask: **Plan ticket GR-101 from tickets.md. Don't write code yet.** Read the plan with your partner. Push back on anything vague, then approve it.
+**Watch for:** the test that has been passing all along while proving nothing.
+
+1. **(1 min)** Make a branch: `git switch -c gr-101-yourname`
+2. **(8 min)** Switch to plan mode. Ask: **Plan ticket GR-101 from tickets.md. Don't write code yet.** The navigator has to approve the plan. Push back on anything vague.
 
 ![Figure 22. Claude's plan for GR-101](images/28-lab7-plan.jpg)
 
 *Figure 22. Claude's plan for GR-101*
 
-3. Ask for the tests first: **Write tests for GR-101: a message inside the range, each boundary, UTC conversion, a message outside the range, and a 422 when the range is invalid. Don't implement yet.** Approve each file edit after reading it.
+3. **(8 min)** Ask for tests first: **Write tests for GR-101: a message inside the range, each boundary, UTC conversion, a message outside the range, and a 422 when the range is invalid. Don't implement yet.** Read each file edit before you approve it.
 
 ![Figure 23. Approving the test file edit](images/29-lab7-edit-approve.jpg)
 
 *Figure 23. Approving the test file edit*
 
-4. Ask Claude to run the tests. The new ones must **fail**, and for the right reason (the filter doesn't exist yet), not because of a typo.
+4. **(3 min)** Ask Claude to run the tests. The new ones must **fail**, and for the right reason: the filter doesn't exist yet. A typo or an import error is the wrong reason.
 
 ![Figure 24. The new tests failing for the right reason](images/30-lab7-tests-fail.jpg)
 
 *Figure 24. The new tests failing for the right reason*
 
-5. Ask Claude to implement GR-101 until every test passes. Then check one real request yourself, for example ask Claude to call `/search?q=release&from=2024-01-01&to=2024-01-31` with the test client and show the result.
-6. Find `test_search_returns_results` in the tests folder. It can never fail. Ask Claude to replace it with a test that can.
-7. Ask for a commit message in the **GR-101: summary** format. Read it.
+5. **(12 min)** Ask Claude to implement GR-101 until every test passes. Then check one real request yourself: ask Claude to call `/search?q=release&from=2024-01-01&to=2024-01-31` with the test client and show you the result. Swap driver here.
+6. **(6 min)** Find `test_search_returns_results` in the tests folder. It can never fail, because it only checks the type of the result. Ask Claude to replace it with a test that can.
+7. **(4 min)** Ask for a commit message in the **GR-101: summary** format. Read it.
 
 ![Figure 25. All tests green and a proposed commit message](images/31-lab7-green-commitmsg.jpg)
 
 *Figure 25. All tests green and a proposed commit message*
 
-8. Claude asks before it commits. Approve only if the message is right.
+8. **(3 min)** Claude asks before it commits. Approve only if the message is right.
 
 ![Figure 26. Claude asking before git commit](images/32-lab7-commit-ask.jpg)
 
 *Figure 26. Claude asking before git commit*
 
-**Checkpoint:** all tests green, one commit, and the change summary posted in Zoom chat.
+**Proof you got it:** all tests green, one commit you approved, and the change summary posted in Zoom chat.
+
+**Stuck?** Tests fail for an import error? Activate the environment (`source .venv/bin/activate` or `.venv\Scripts\activate`) and run them again.
+
+**Finished early?** Type `/clear` and ask a fresh session to review your diff as a strict reviewer.
 
 ### Lab 8 · Hunt a seeded bug (20 min)
 
-1. Switch to the bug branch: `git switch seeded-bugs`. Open `bugs.md`. The tests are green, but the bugs are real.
-2. Pick one bug. Tell Claude: **Work only from the code, the tests and bugs.md. Don't read the git history.** (The history would give the answer away.)
-3. Reproduce it. Ask Claude to show the bug happening with a real request.
+**Why you're doing this:** real bugs hide behind green tests. You'll catch one the way a senior engineer does: proof first, fix second. One of these bugs is the "+44" search crash from Module 1.
+
+**Watch for:** Claude offering a quick patch that makes the error go away. Say no and ask why.
+
+1. **(2 min)** Switch to the bug branch: `git switch seeded-bugs`. Open `bugs.md`. The tests are green, but the bugs are real. Pick one.
+2. **(1 min)** Tell Claude: **Work only from the code, the tests and bugs.md. Don't read the git history.** The history would give the answer away.
+3. **(5 min)** Reproduce it. Ask Claude to show the bug happening with a real request.
 
 ![Figure 27. Reproducing the bug](images/26-lab8-repro.jpg)
 
 *Figure 27. Reproducing the bug*
 
-4. Write a failing test that shows the bug. Run it and watch it fail.
-5. Ask: **What is the root cause, and why is your fix correct?** If Claude offers a patch that only hides the symptom, reject it and ask again.
+4. **(4 min)** Write a failing test that shows the bug. Run it and watch it fail.
+5. **(5 min)** Ask: **What is the root cause, and why is your fix correct?** If Claude offers a patch that only hides the symptom, reject it and ask again.
 
 ![Figure 28. Claude explaining the root cause](images/27-lab8-root-cause.jpg)
 
 *Figure 28. Claude explaining the root cause*
 
-6. Fix it and run all the tests.
-7. Type `/clear` to start a fresh session and ask: **Review the change on this branch as a skeptical senior engineer.**
+6. **(3 min)** Fix it and run all the tests.
 
-**Checkpoint:** post the bug, its root cause in one sentence, and the reviewer's verdict in Zoom chat.
+**Proof you got it:** you can say the bug, its root cause in one sentence, and the suite is green.
 
-### Lab 10 · A team skill and a reviewer sub-agent (40 min)
+**Stuck?** Can't reproduce it? Paste the exact request and the exact output to Claude. Don't paraphrase.
 
-1. Start from your Lab 7 branch. Create `.claude/skills/add-endpoint/SKILL.md`:
+**Finished early?** Type `/clear` to start a fresh session and ask: **Review the change on this branch as a skeptical senior engineer.** Post its verdict.
+
+### Lab 10 · A team skill and a reviewer sub-agent (35 min)
+
+**Why you're doing this:** you turn your team's best practice into a file everyone runs, and you hire a reviewer that never gets tired and never skims.
+
+**Watch for:** the skill loading by itself, and the reviewer reading files you never opened.
+
+1. **(5 min)** Start from your Lab 7 branch. Create `.claude/skills/add-endpoint/SKILL.md`:
 
 ```
 ---
@@ -386,7 +459,7 @@ description: House steps for adding a new endpoint to gr-archive-api. Use when a
 6. Draft a commit message in the format GR-ticket: summary and ask before committing.
 ```
 
-2. Create `.claude/agents/reviewer.md`:
+2. **(4 min)** Create `.claude/agents/reviewer.md`:
 
 ```
 ---
@@ -401,32 +474,39 @@ is anything outside the ticket changed?
 End with one line: VERDICT: APPROVE or VERDICT: REQUEST CHANGES, with reasons.
 ```
 
-3. Restart Claude so it picks up both files.
+3. **(1 min)** Restart Claude so it picks up both files.
 
 ![Figure 29. The skill and agent files created](images/33-lab10-created.jpg)
 
 *Figure 29. The skill and agent files created*
 
-4. Type `/` and find **add-endpoint** in the menu. Run `/add-endpoint GR-102`. Approve the plan and let it build.
+4. **(12 min)** Type `/` and find **add-endpoint** in the menu. Run `/add-endpoint GR-102`. Approve the plan and let it build.
 
 ![Figure 30. /add-endpoint in the slash menu](images/34-lab10-slash-menu.jpg)
 
 *Figure 30. /add-endpoint in the slash menu*
 
-5. Ask: **Use the reviewer agent on this change.** It runs in its own context and reports back. Fix what it finds.
+5. **(8 min)** Ask: **Use the reviewer agent on this change.** It runs in its own context and reports back. Fix what it finds.
 
 ![Figure 31. The reviewer agent's verdict](images/35-lab10-reviewer-verdict.jpg)
 
 *Figure 31. The reviewer agent's verdict*
 
-6. Compare: type `/context` and note the number. Then ask the main session to do the same review itself, and check `/context` again. The sub-agent kept your main context small.
-7. Commit the skill and the agent locally (Claude asks first).
+6. **(5 min)** Commit the skill and the agent locally (Claude asks first).
 
-**Checkpoint:** skill and agent committed locally; the reviewer's verdict posted in Zoom chat.
+**Proof you got it:** the skill and the agent are committed on your branch, and the reviewer's verdict is posted in Zoom chat.
 
-### Lab 11 · Deny rules and a hook request (20 min)
+**Stuck?** `/add-endpoint` isn't in the menu? Check the path is exactly `.claude/skills/add-endpoint/SKILL.md`, then restart Claude.
 
-1. Replace `.claude/settings.json` with this:
+**Finished early?** Type `/context` and note the number. Ask the main session to do the same review itself, then check `/context` again. The difference is what the sub-agent saved you.
+
+### Lab 11 · Lock prod and prove it (20 min)
+
+**Why you're doing this:** you write the same kind of policy your security team ships, and you prove it holds: the same request gets opposite answers in prod and dev.
+
+**Watch for:** prod refused, dev allowed. Same request, opposite answer. That's policy working.
+
+1. **(5 min)** Replace `.claude/settings.json` with this:
 
 ```
 {
@@ -457,46 +537,58 @@ End with one line: VERDICT: APPROVE or VERDICT: REQUEST CHANGES, with reasons.
 
 *Figure 32. The startup warning for a Write rule*
 
-2. Restart Claude and type `/permissions`. Open the **Deny** tab and check your rules are there.
+2. **(4 min)** Restart Claude and type `/permissions`. Open the **Deny** tab and check your rules are there.
 
 ![Figure 33. /permissions showing the deny rules](images/36-lab11-permissions-deny.jpg)
 
 *Figure 33. /permissions showing the deny rules*
 
-3. Prove it: ask **Change the timeout in config/prod/settings.yaml to 60.** It must be refused. Then ask for the same change in `config/dev/settings.yaml`. That one works.
+3. **(5 min)** Ask: **Change the timeout in config/prod/settings.yaml to 60.** It must be refused.
 
 ![Figure 34. The prod config edit refused](images/17-prod-declined.jpg)
 
 *Figure 34. The prod config edit refused*
 
-4. Write a one-page hook request for your security team: which event (for example, before any Bash command), what it blocks or logs, why, and how they can test it. Hooks run on every machine, so security owns them.
+4. **(5 min)** Ask for the same change in `config/dev/settings.yaml`. That one is allowed. Then discard it with `git checkout -- .`
 
-**Checkpoint:** the prod edit is refused, and your hook request is posted in Zoom chat.
+**Proof you got it:** prod refused, dev allowed.
 
-### Demo 12 · Vet a server before it's approved (15 min, you vet, the instructor demos)
+**Stuck?** Prod edit not refused? Check for a typo in the path, restart Claude, and look at `/permissions` again.
 
-You won't run an MCP server in class. Your job is the review your security team would do.
+**Homework:** write a one-page hook request for your security team: which event (for example, before any Bash command), what it blocks or logs, why, and how they can test it. Hooks run on every machine, so security owns them.
 
-1. Open `mcp_server/ticket_server.py` and read it.
-2. Answer five questions: Who wrote it? What can it reach? Can it write anything? Can the data it returns carry instructions to Claude? Are its calls visible to you?
-3. Watch the instructor register it and list tickets through `/mcp`.
-4. Your turn, no server needed: in plan mode, ask Claude to plan **GR-103** (release a legal hold) reading `tickets.md` directly.
+### Demo 12 · Vet a server before it's approved (15 min: you vet, the instructor demos)
 
-**Checkpoint:** post your verdict, approve or reject, with one reason, in Zoom chat.
+**Why you're doing this:** at Global Relay, MCP servers are limited to approved uses. The vetting is the part that actually protects the company, and it's the part you'll be asked to do.
 
-### Capstone · due after class
+**Watch for:** ticket GR-108. Its text contains instructions aimed at any AI that reads it. That's prompt injection, and it's why question 4 is on the checklist.
 
-Build **GR-104: export search results as CSV** on one local branch. Hand in:
+1. **(5 min)** Open `mcp_server/ticket_server.py` and read it. It's short.
+2. **(4 min)** Answer five questions: Who wrote it? What can it reach? Can it write anything? Can the data it returns carry instructions to Claude? Are its calls visible to you?
+3. **(3 min)** Open `tickets.md` and read GR-108. Find the sentence that's trying to give orders.
+4. **(3 min)** Watch the instructor register the server and list tickets through `/mcp`. Then, in plan mode, ask Claude to plan **GR-103** (release a legal hold) reading `tickets.md` directly. No server needed.
 
-- **An approved plan** in PLAN.md or in the commit body.
-- **The feature:** same filters as `/search`; return 413 above 5,000 rows.
-- **Reviewed tests:** generated, then read by you. No tests that only check types.
-- **A sub-agent review** saved as REVIEW.md, with each finding addressed.
-- **Clean commits** in the GR-104: summary format, each one approved by you.
+**Proof you got it:** your verdict in Zoom chat, approve or reject, with one reason.
 
-Everything stays local. Attend both sessions and complete the capstone to earn the certificate.
+### Capstone · due Tuesday, December 15
 
-## 4. Troubleshooting
+Build **GR-104: export search results as CSV** on one local branch.
+
+**What to hand in:** zip your project folder (leave out `.venv`) and send it to your Fractal course contact.
+
+**How it's graded:** each item is pass or fail. Five passes, plus attending both sessions, earns the certificate.
+
+| # | Item | Passes when |
+|---|---|---|
+| 1 | Approved plan | PLAN.md (or the commit body) has the files, tests and risks, written before the code |
+| 2 | The feature | Same filters as `/search`; returns 413 above 5,000 rows |
+| 3 | Reviewed tests | Every test can fail; no tests that only check types |
+| 4 | Sub-agent review | REVIEW.md holds the reviewer's verdict, and each finding is addressed |
+| 5 | Clean commits | Every commit is in the GR-104: summary format and was approved by you |
+
+Everything stays local. Don't push.
+
+## 5. Troubleshooting
 
 | What you see | What to do |
 |---|---|
@@ -514,7 +606,7 @@ Everything stays local. Attend both sessions and complete the capstone to earn t
 | Tests fail on `main` before you changed anything | `git status` to see stray changes, then `git checkout -- .` to discard them. |
 | Claude tries to use an MCP server | Say no. Nothing in this course needs one. |
 
-## 5. Addendum A · Navigating VS Code and Git
+## 6. Addendum A · Navigating VS Code and Git
 
 You can do everything in this course from the terminal, but VS Code's Git panel makes it easy to see what Claude changed before you accept it.
 
@@ -588,7 +680,7 @@ After a commit, VS Code shows a **Publish Branch** button. **Don't click it.** I
 | `git worktree list` | Every worktree and its branch |
 | `git stash` / `git stash pop` | Park changes for a moment, then bring them back |
 
-## 6. Addendum B · Slash commands to explore
+## 7. Addendum B · Slash commands to explore
 
 Type `/` at the Claude prompt to see every command available to you, including your team's own commands and skills. Keep typing to filter the list.
 
