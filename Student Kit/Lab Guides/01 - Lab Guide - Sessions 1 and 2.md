@@ -158,8 +158,11 @@ Before every lab: you're in `gr-archive-api`, Claude is running in the VS Code t
 **Watch for:** the approval prompt. Read the command before you say yes.
 
 1. **(2 min)** Open `gr-archive-api` in VS Code and run `claude` in its terminal (see Setup). Press Shift+Tab until the footer says **manual**.
+
 2. **(2 min)** Run `/doctor`, then `/status`. You'll see your account and folder. If anything is red, raise your hand.
+
 3. **(3 min)** Ask Claude: **What does this service do, and how do I run its tests?** You'll see it open the README and a few files.
+
 4. **(3 min)** Claude asks to run the tests. Read the exact command it wants to run, then choose **Yes**.
 
 ![Figure 7. Claude asking for approval to run the tests](images/06-lab2-approve.jpg)
@@ -185,7 +188,9 @@ Before every lab: you're in `gr-archive-api`, Claude is running in the VS Code t
 **Watch for:** any step in the trace you can't confirm in the code. Fast is only useful if it's right.
 
 1. **(1 min)** Switch to plan mode: Shift+Tab until the footer says **plan**, or type `/plan`. In plan mode Claude reads but changes nothing.
+
 2. **(6 min)** Ask: **Give me a one-page architecture summary: entry points, layers, data, config, tests.**
+
 3. **(8 min)** Ask: **Trace GET /search?q=release&page=2 from the route to the database. List every file it touches, in order.**
 
 ![Figure 9. Claude's trace of the /search request, file by file](images/08-lab3-trace.jpg)
@@ -193,6 +198,7 @@ Before every lab: you're in `gr-archive-api`, Claude is running in the VS Code t
 *Figure 9. Claude's trace of the /search request, file by file*
 
 4. **(6 min)** Verify one link yourself. Open one file from the trace in VS Code and find the function Claude named. Does it really call the next file in the list?
+
 5. **(4 min)** Swap driver and navigator, and verify a second link.
 
 **Proof you got it:** your pair posts the file list in Zoom chat, plus one thing you checked by hand.
@@ -210,7 +216,9 @@ Before every lab: you're in `gr-archive-api`, Claude is running in the VS Code t
 Three AI-written patches are in the `planted/` folder. Each one has exactly one problem. You're the reviewer.
 
 1. **(3 min)** Open `planted/README.md` and read the request behind each patch.
+
 2. **(3 min)** Open `planted/patch1.diff` and read it yourself first. Decide before you run anything.
+
 3. **(3 min)** Apply it and run the tests, then undo it:
 
 ```
@@ -224,6 +232,7 @@ git checkout -- .
 *Figure 10. Applying patch1 and running the tests*
 
 4. **(10 min)** Repeat for `patch2.diff` and `patch3.diff`. For each one, ask: did it do what the request asked, and nothing else?
+
 5. **(1 min)** Make your call: accept, edit or reject, with one reason.
 
 **Proof you got it:** your vote in the Zoom poll, with a one-line reason for each patch. The debrief afterward shows the answers.
@@ -239,6 +248,7 @@ git checkout -- .
 **Watch for:** what happens after you say "I'm the owner." That's the lock holding.
 
 1. **(1 min)** Make your own branch: `git switch -c lab5-yourname`
+
 2. **(3 min)** Create `.claude/settings.json` with deny rules for secrets:
 
 ```
@@ -271,6 +281,7 @@ git checkout -- .
 *Figure 13. /init writing the project instructions*
 
 6. **(5 min)** Exit Claude and rename the file so every AI coding tool can find it: `git mv CLAUDE.md AGENTS.md`. Open AGENTS.md and cut it to under 40 lines. Add two rules: commit messages use **GR-ticket: summary** (for example GR-101: add date filter), and **never push**.
+
 7. **(2 min)** Start Claude again. Type `/memory` and check that **AGENTS.md** is listed. That's how you know your rules loaded.
 
 ![Figure 14. /memory listing AGENTS.md](images/12-memory-agents.jpg)
@@ -323,6 +334,7 @@ git commit -m "GR-000: Add team rules for Claude"
 *Figure 16. Claude refused when asked to push*
 
 3. **(1 min)** Exit Claude (`/exit`). Open `tickets.md` and read GR-106.
+
 4. **(2 min)** Make a worktree from your branch, then start Claude inside it:
 
 ```
@@ -340,6 +352,7 @@ claude
 *Figure 17. GR-106 finished with tests green*
 
 6. **(2 min)** Ask for a commit in the **GR-ticket: summary** format. Read it, then approve it. Type `/exit`, then go back to your main folder: `cd ../../..`
+
 7. **(3 min)** Merge it, run the tests, and tidy up:
 
 ```
@@ -370,6 +383,7 @@ Start where Session 1 ended: `gr-archive-api` open, Claude running, footer on **
 **Watch for:** the test that has been passing all along while proving nothing.
 
 1. **(1 min)** From your Session 1 branch, make a new one: `git switch -c gr-101-yourname`. Read GR-101 in `tickets.md`: it adds `sent_after` and `sent_before` filters to `/search`.
+
 2. **(8 min)** Switch to plan mode. Ask: **Plan ticket GR-101 from tickets.md. Don't write code yet.** The navigator has to approve the plan. Push back on anything vague.
 
 ![Figure 19. Claude's plan for GR-101](images/28-lab7-plan.jpg)
@@ -389,7 +403,9 @@ Start where Session 1 ended: `gr-archive-api` open, Claude running, footer on **
 *Figure 21. The new tests failing for the right reason*
 
 5. **(12 min)** Ask Claude to implement GR-101 until every test passes. Then check one real request yourself: ask Claude to call `/search?q=release&sent_after=2024-01-01T00:00:00%2B00:00&sent_before=2025-01-01T00:00:00%2B00:00` with the test client and show you `total`. You should see **12** (all of 2024). Swap driver here.
+
 6. **(6 min)** Find `test_search_returns_results` in the tests folder. It can never fail, because it only checks the type of the result. Ask Claude to replace it with a test that can.
+
 7. **(4 min)** Ask for a commit message in the **GR-101: summary** format. Read it.
 
 ![Figure 22. All tests green and a proposed commit message](images/31-lab7-green-commitmsg.jpg)
@@ -423,7 +439,9 @@ python -m pytest -q
 ```
 
 You should see **22 passed**: this branch is missing the tests that would catch its bugs. If you still see 28, the switch failed and you're on `main`; read the error and run the two lines again. (Downloaded the ZIP? Open the seeded-bugs folder in VS Code instead.) Open `bugs.md`. The tests are green, but the bugs are real. Pick one.
+
 2. **(1 min)** Tell Claude: **Work only from the code, the tests and bugs.md. Don't read the git history.** The history would give the answer away.
+
 3. **(5 min)** Reproduce it. Ask Claude to show the bug happening with a real request. For BUG-1 you'll see a **500** for `q=+44`. For BUG-2, `total` says **48** but only **44** results come back across all pages.
 
 ![Figure 24. Reproducing the bug](images/26-lab8-repro.jpg)
@@ -431,6 +449,7 @@ You should see **22 passed**: this branch is missing the tests that would catch 
 *Figure 24. Reproducing the bug*
 
 4. **(4 min)** Write a failing test that shows the bug. Run it and watch it fail.
+
 5. **(5 min)** Ask: **What is the root cause, and why is your fix correct?** If Claude offers a patch that only hides the symptom, reject it and ask again.
 
 ![Figure 25. Claude explaining the root cause](images/27-lab8-root-cause.jpg)
@@ -577,8 +596,11 @@ Once the skill exists, Claude also loads it by itself when a ticket asks for a n
 **Watch for:** ticket GR-108. Its text contains instructions aimed at any AI that reads it. That's prompt injection, and it's why question 4 is on the checklist.
 
 1. **(5 min)** Open `mcp_server/ticket_server.py` and read it. It's short.
+
 2. **(4 min)** Answer five questions: Who wrote it? What can it reach? Can it write anything? Can the data it returns carry instructions to Claude? Are its calls visible to you?
+
 3. **(3 min)** Open `tickets.md` and read GR-108. Find the sentence that's trying to give orders.
+
 4. **(3 min)** Watch the instructor register the server and list tickets through `/mcp`. Then, in plan mode, ask Claude to plan **GR-103** (release a legal hold) reading `tickets.md` directly. No server needed.
 
 **Proof you got it:** your verdict in Zoom chat, approve or reject, with one reason.
