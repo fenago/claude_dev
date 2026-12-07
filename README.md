@@ -92,7 +92,15 @@ claude
 ```
 
 6. Sign in with your Global Relay Claude account. In a Codespace the browser can't hand the sign-in back automatically, so the sign-in page shows a code. Copy it and paste it into the terminal where Claude is waiting.
-7. Follow the lab guide as written. For Lab 8, `git switch seeded-bugs` works because the Codespace has every branch.
+7. Follow the lab guide as written. For Lab 8, a Codespace only starts with `main`, so fetch the bug branch first:
+
+```
+git fetch origin seeded-bugs:seeded-bugs
+git switch seeded-bugs
+python -m pytest -q
+```
+
+You should see **22 passed** on `seeded-bugs` (28 on `main`).
 
 **When you're done:**
 
