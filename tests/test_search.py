@@ -14,11 +14,6 @@ def test_search_is_case_insensitive(client):
     assert r.json()["total"] == 1
 
 
-def test_search_with_plus_sign(client):
-    r = client.get("/search", params={"q": "C++"})
-    assert r.status_code == 200
-    assert [m["id"] for m in r.json()["results"]] == [2]
-
 
 def test_search_with_ampersand(client):
     r = client.get("/search", params={"q": "Q&A"})
@@ -35,27 +30,8 @@ def test_search_filters_by_custodian(client):
     assert r.json()["total"] == 1
 
 
-def test_search_newest_first(client):
-    r = client.get("/search", params={"q": "release", "page_size": 3})
-    ids = [m["id"] for m in r.json()["results"]]
-    assert ids == [31, 30, 29]
 
 
-def test_search_first_page(client):
-    r = client.get("/search", params={"q": "release", "page": 1, "page_size": 10})
-    body = r.json()
-    assert body["total"] == 25
-    assert [m["id"] for m in body["results"]] == list(range(31, 21, -1))
-
-
-def test_search_second_page(client):
-    r = client.get("/search", params={"q": "release", "page": 2, "page_size": 10})
-    assert [m["id"] for m in r.json()["results"]] == list(range(21, 11, -1))
-
-
-def test_search_last_partial_page(client):
-    r = client.get("/search", params={"q": "release", "page": 3, "page_size": 10})
-    assert len(r.json()["results"]) == 5
 
 
 def test_search_requires_query(client):

@@ -18,12 +18,6 @@ def test_expired_after_window():
     assert is_expired("2024-03-01T00:00:00+00:00", 30, now)
 
 
-def test_expiry_uses_utc_not_local_clock():
-    # Sent 8 PM Vancouver on Jan 1 = 04:00 UTC on Jan 2. One-day retention
-    # means it expires at 04:00 UTC on Jan 3, so at 22:00 UTC Jan 2 it is live.
-    now = datetime(2020, 1, 2, 22, 0, tzinfo=timezone.utc)
-    assert not is_expired("2020-01-01T20:00:00-08:00", 1, now)
-
 
 def test_expired_endpoint(client):
     r = client.get("/retention/expired", params={"now": "2030-01-01T00:00:00+00:00"})

@@ -15,7 +15,7 @@ def list_policies() -> list[dict]:
 
 def to_utc(timestamp: str) -> datetime:
     """Parse an ISO 8601 timestamp with an offset and convert it to UTC."""
-    return datetime.fromisoformat(timestamp).astimezone(timezone.utc)
+    return datetime.fromisoformat(timestamp).replace(tzinfo=timezone.utc)
 
 
 def is_expired(sent_at: str, retention_days: int, now: datetime) -> bool:

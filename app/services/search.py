@@ -2,8 +2,10 @@
 
 Searches subject and body for a plain-text query, newest first, one page
 at a time. The query is matched literally (case-insensitive), never as a
-pattern, so characters like + * ( ) are safe.
+pattern.
 """
+import re
+
 from app import db
 from app.pagination import DEFAULT_PAGE_SIZE, page_offset
 
@@ -15,7 +17,7 @@ def search_messages(
     page: int = 1,
     page_size: int = DEFAULT_PAGE_SIZE,
 ) -> dict:
-    needle = query.lower()
+    pattern = re.compile(query, re.IGNORECASE)
     sql = "SELECT * FROM messages WHERE 1=1"
     params: list = []
     if channel:
@@ -29,7 +31,7 @@ def search_messages(
     rows = db.fetch_all(sql, tuple(params))
     matches = [
         r for r in rows
-        if needle in r["subject"].lower() or needle in r["body"].lower()
+        if pattern.search(r["subject"]) or pattern.search(r["body"])
     ]
 
     start = page_offset(page, page_size)
@@ -38,5 +40,5 @@ def search_messages(
         "page": page,
         "page_size": page_size,
         "total": len(matches),
-        "results": matches[start:start + page_size],
+        "results": matches[start:start + page_size - 1],
     }
