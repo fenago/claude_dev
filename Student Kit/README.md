@@ -16,3 +16,36 @@ Everything you need for the two-session Claude Code course (Fractal × Anthropic
 git clone https://github.com/fenago/claude_dev.git gr-archive-api
 ```
 Can't clone? Open https://github.com/fenago/claude_dev, click **Code → Download ZIP**, and follow Setup in the lab guide.
+
+## Optional: run it in VS Code for the web (GitHub Codespaces)
+
+The course is built for your own local VS Code. If you'd like to try it in the browser instead (this is how the instructor runs the demos), here's how. Check your company's policy first: a Codespace runs in GitHub's cloud, not on your laptop.
+
+1. Sign in to GitHub with your own account.
+2. Open https://codespaces.new/fenago/claude_dev, or on the repo page click **Code → Codespaces → Create codespace on main**.
+3. Wait a minute or two. VS Code opens in your browser with the repo already loaded.
+4. Open the terminal (**View → Terminal**) and set up Python and the tests. Python is already installed in a Codespace:
+
+```
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+You should see **28 passed**.
+
+5. Install Claude Code and start it:
+
+```
+npm install -g @anthropic-ai/claude-code
+claude
+```
+
+6. Sign in with your Global Relay Claude account. In a Codespace the browser can't hand the sign-in back automatically, so the sign-in page shows a code. Copy it and paste it into the terminal where Claude is waiting.
+7. Follow the lab guide as written. For Lab 8, `git switch seeded-bugs` works because the Codespace has every branch.
+
+**When you're done:**
+
+- Go to https://github.com/codespaces, click **…** next to your Codespace, and choose **Stop codespace**. It keeps your work, and a stopped Codespace stops using your free monthly hours.
+- Don't push. Everything in this course stays in your own copy.
