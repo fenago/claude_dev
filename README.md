@@ -63,4 +63,5 @@ Slides and the lab guide for the course are in [Student Kit](Student%20Kit/):
 
 1. [Session 1 slides](Student%20Kit/Slides/01%20-%20Session%201%20-%20Foundations%20and%20Codebase.pdf)
 2. [Session 2 slides](Student%20Kit/Slides/02%20-%20Session%202%20-%20Shipping,%20Team%20Workflow%20and%20Governance.pdf)
-3. [Lab Guide - Sessions 1 and 2](Student%20Kit/Lab%20Guides/01%20-%20Lab%20Guide%20-%20Sessions%201%20and%202.pdf)
+3. [Lab Guide - Sessions 1 and 2 (PDF)](Student%20Kit/Lab%20Guides/01%20-%20Lab%20Guide%20-%20Sessions%201%20and%202.pdf)
+4. [Lab Guide - Sessions 1 and 2 (Markdown, copy and paste)](Student%20Kit/Lab%20Guides/01%20-%20Lab%20Guide%20-%20Sessions%201%20and%202.md)

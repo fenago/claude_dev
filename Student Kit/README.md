@@ -9,6 +9,8 @@ Everything you need for the two-session Claude Code course (Fractal × Anthropic
 ## Lab Guides
 1. [Lab Guide - Sessions 1 and 2](Lab%20Guides/01%20-%20Lab%20Guide%20-%20Sessions%201%20and%202.pdf): setup, Labs 2 to 11, Demo 12, the capstone, troubleshooting, and two addendums (VS Code and Git, slash commands). Every screenshot is numbered and marked with red boxes.
 
+2. [Lab Guide (Markdown, for copy and paste)](Lab%20Guides/01%20-%20Lab%20Guide%20-%20Sessions%201%20and%202.md): the same guide; open it on GitHub to copy any command with one click.
+
 ## The lab repo
 ```
 git clone https://github.com/fenago/claude_dev.git gr-archive-api
